@@ -13,17 +13,25 @@ test.describe('deployed portfolio responsive E2E', () => {
   test.setTimeout(90000);
 
   test.beforeEach(async ({ page }) => {
-    const diagnostics = { consoleErrors: [], pageErrors: [], failedRequests: [], badResponses: [] };
+    const diagnostics = {
+      consoleErrors: [],
+      pageErrors: [],
+      failedRequests: [],
+      canceledRequests: [],
+      badResponses: [],
+    };
     diagnosticsByPage.set(page, diagnostics);
     page.on('console', (message) => {
       if (message.type() === 'error') diagnostics.consoleErrors.push(message.text());
     });
     page.on('pageerror', (error) => diagnostics.pageErrors.push(error.message));
     page.on('requestfailed', (request) => {
-      diagnostics.failedRequests.push({
+      const failure = {
         url: request.url(),
         error: request.failure()?.errorText || 'request failed',
-      });
+      };
+      if (failure.error === 'net::ERR_ABORTED') diagnostics.canceledRequests.push(failure);
+      else diagnostics.failedRequests.push(failure);
     });
     page.on('response', (response) => {
       if (response.status() >= 400) {
