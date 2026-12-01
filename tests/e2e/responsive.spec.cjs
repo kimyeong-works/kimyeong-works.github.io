@@ -157,7 +157,7 @@ test.describe('deployed portfolio responsive E2E', () => {
       await expect(page.getByRole('heading', { name: 'Brand Beacon', exact: true })).toBeVisible();
       await expect(page.getByText('1 / 6', { exact: true })).toBeVisible();
 
-      const detailImage = page.locator('main img').first();
+      const detailImage = page.locator('#project-gallery-section img').first();
       await expect.poll(() => detailImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
       await page.getByRole('button', { name: 'Next slide' }).click();
       await expect(page.getByText('2 / 6', { exact: true })).toBeVisible();
@@ -180,7 +180,7 @@ test.describe('deployed portfolio responsive E2E', () => {
       await expect(page).toHaveURL(/#mallang$/);
       await expect(page.getByRole('heading', { name: '말랑말랑', exact: true })).toBeVisible();
       await expect(page.getByText('1 / 4', { exact: true })).toBeVisible();
-      await expect.poll(() => page.locator('main img').first().evaluate((image) => image.naturalWidth))
+      await expect.poll(() => page.locator('#project-gallery-section img').first().evaluate((image) => image.naturalWidth))
         .toBeGreaterThan(0);
       await page.getByRole('button', { name: /WORKS/ }).click();
       await expect(page).toHaveURL(/#works$/);
