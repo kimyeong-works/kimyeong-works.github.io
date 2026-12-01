@@ -157,6 +157,12 @@ test.describe('deployed portfolio responsive E2E', () => {
       await expect(page.getByRole('heading', { name: 'Brand Beacon', exact: true })).toBeVisible();
       await expect(page.getByText('1 / 6', { exact: true })).toBeVisible();
 
+      const projectLinks = await page.locator('a').evaluateAll((links) =>
+        links.map((link) => ({ text: link.textContent?.trim(), href: link.href }))
+      );
+      expect(projectLinks.some((link) => link.href.startsWith('https://github.com/'))).toBe(true);
+      expect(projectLinks.some((link) => link.href.startsWith('https://youtu.be/'))).toBe(true);
+
       const detailImage = page.locator('#project-gallery-section img').first();
       await expect.poll(() => detailImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
       await page.getByRole('button', { name: 'Next slide' }).click();
@@ -209,11 +215,6 @@ test.describe('deployed portfolio responsive E2E', () => {
       await page.getByRole('button', { name: '이메일 복사' }).click();
       await expect(page.getByRole('status')).toHaveText('복사 완료');
 
-      const projectLinks = await page.locator('a').evaluateAll((links) =>
-        links.map((link) => ({ text: link.textContent?.trim(), href: link.href }))
-      );
-      expect(projectLinks.some((link) => link.href.startsWith('https://github.com/'))).toBe(true);
-      expect(projectLinks.some((link) => link.href.startsWith('https://youtu.be/'))).toBe(true);
     });
   }
 });
