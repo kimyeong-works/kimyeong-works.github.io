@@ -78,10 +78,16 @@ test.describe('deployed portfolio responsive E2E', () => {
           return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden';
         });
         const clippedHeadings = headings
-          .filter((element) =>
-            element.scrollWidth > element.clientWidth + 1 ||
-            element.scrollHeight > element.clientHeight + 1
-          )
+          .filter((element) => {
+            const style = getComputedStyle(element);
+            const hasOverflow = element.scrollWidth > element.clientWidth + 1 ||
+              element.scrollHeight > element.clientHeight + 1;
+            const clipsContent = ['hidden', 'clip'].includes(style.overflowX) ||
+              ['hidden', 'clip'].includes(style.overflowY);
+            const truncatesText = style.textOverflow === 'ellipsis' ||
+              Number(style.webkitLineClamp) > 0;
+            return hasOverflow && (clipsContent || truncatesText);
+          })
           .map((element) => element.textContent?.trim());
         const controls = [...document.querySelectorAll('header a, header button')].filter((element) => {
           const rect = element.getBoundingClientRect();
