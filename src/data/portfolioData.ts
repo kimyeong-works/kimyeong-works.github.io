@@ -100,8 +100,8 @@ export const ABOUT_COLUMNS = [
   {
     heading: 'EXPERIENCE',
     items: [
-      { title: '인컴즈', detail: '네이버 쇼핑 서비스 운영 지원' },
       { title: '와사비아', detail: '전시·행사 디자인 및 홍보물 제작' },
+      { title: '인컴즈', detail: '네이버 쇼핑 서비스 운영 지원' },
     ],
   },
   {
